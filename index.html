@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Xin lỗi Thúy nhiềuuuu</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: pink;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 0.9em;
+      margin-bottom: 20px;
+    }
+    img.gif {
+      width: 200px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    #yesBtn {
+      background: lightgreen;
+    }
+    #noBtn {
+      background: lightcoral;
+      position: absolute;
+    }
+    .message {
+      display: none;
+      font-size: 1.3em;
+      margin-top: 20px;
+    }
+    .video-icon {
+      font-size: 3em;
+      margin-top: 10px;
+      animation: bounce 1s infinite alternate;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="content">
+    <h1>Đừng giận anh nữa nhé?</h1>
+    <img id="mainGif" src="1.gif" alt="cute gif" class="gif">
+    <p>(Nếu em mà thoát hoặc không chọn là coi như đồng ý)</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Vâng</button>
+      <button id="noBtn">Không</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const mainGif = document.getElementById("mainGif");
+    const content = document.getElementById("content");
+    let yesSize = 1;
+
+    function moveNoButton() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      yesSize += 0.2;
+      yesBtn.style.transform = `scale(${yesSize})`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+    
+    yesBtn.addEventListener("click", () => {
+      // Đổi ảnh gif
+      mainGif.src = "2.gif";
+      // Thay đổi nội dung chữ
+      content.innerHTML = `
+        <img src="2.gif" alt="happy gif" class="gif">
+        <h1>Chú biết ngay mà, cảm ơn Thúy đã tha thứ nhen ❤️</h1>
+        <div class="video-icon">🎬</div>
+      `;
+    });
+  </script>
+</body>
+</html>
